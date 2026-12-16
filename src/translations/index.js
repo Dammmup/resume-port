@@ -45,6 +45,11 @@ export const translations = {
       weeksShort: "wk.",
       daysShort: "d.",
       noPreview: "Screenshots coming soon.",
+      techStack: "Tech stack",
+      preview: "Screenshots",
+      stackFrontend: "Frontend",
+      stackBackend: "Backend",
+      stackIntegrations: "Infrastructure / Integrations",
       projects: {
         gardenParkInn: {
           title: "Garden Park Inn",
@@ -229,6 +234,11 @@ export const translations = {
       weeksShort: "нед.",
       daysShort: "дн.",
       noPreview: "Скриншоты скоро появятся.",
+      techStack: "Стек",
+      preview: "Скриншоты",
+      stackFrontend: "Фронтенд",
+      stackBackend: "Бэкенд",
+      stackIntegrations: "Инфраструктура / Интеграции",
       projects: {
         gardenParkInn: {
           title: "Garden Park Inn",

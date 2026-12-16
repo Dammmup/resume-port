@@ -131,9 +131,9 @@ const ProjectCard = memo(({ project, onPreviewOpen }) => {
           <h4 className="text-sm font-semibold text-foreground/80">
             {translations[language].projects.techStack}
           </h4>
-          {project.stack.frontend?.length ? <StackLine label="Фронтенд" items={project.stack.frontend} /> : null}
-          {project.stack.backend?.length ? <StackLine label="Бэкенд" items={project.stack.backend} /> : null}
-          {project.stack.integrations?.length ? <StackLine label="Инфраструктура / Интеграции" items={project.stack.integrations} /> : null}
+          {project.stack.frontend?.length ? <StackLine label={translations[language].projects.stackFrontend} items={project.stack.frontend} /> : null}
+          {project.stack.backend?.length ? <StackLine label={translations[language].projects.stackBackend} items={project.stack.backend} /> : null}
+          {project.stack.integrations?.length ? <StackLine label={translations[language].projects.stackIntegrations} items={project.stack.integrations} /> : null}
         </div>
       ) : null}
 
