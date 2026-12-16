@@ -44,6 +44,7 @@ export const translations = {
       monthsShort: "mo.",
       weeksShort: "wk.",
       daysShort: "d.",
+      noPreview: "Screenshots coming soon.",
       projects: {
         gardenParkInn: {
           title: "Garden Park Inn",
@@ -227,6 +228,7 @@ export const translations = {
       monthsShort: "мес.",
       weeksShort: "нед.",
       daysShort: "дн.",
+      noPreview: "Скриншоты скоро появятся.",
       projects: {
         gardenParkInn: {
           title: "Garden Park Inn",
