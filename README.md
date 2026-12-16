@@ -18,6 +18,8 @@ skills, education, projects, engineering highlights and contacts. The CV is in
 | AI Telegram parser | Watches Kazakhstan marketplaces and sends only relevant listings scored by Groq; Mini App and web panel. | [code](https://github.com/Dammmup/tg-parser) |
 | Korzinka | Meal and grocery planner PWA with store prices, receipt QR reading and a Telegram bot. | [demo](https://korzinka-seven.vercel.app) · [code](https://github.com/Dammmup/korzinka) |
 | Body Goal | Fitness PWA: Groq picks exercises from a photo and questionnaire, with animations, timers and nutrition targets. | [demo](https://muscle-pwa-wine.vercel.app) |
+| Warm Leads | Nightly AI pipeline (BullMQ, MongoDB, Claude API) that finds newly registered companies and sends lead cards to Telegram and the Marg CRM. | private |
+| AI store assistant | Telegram bot that answers customers strictly from the store's knowledge base (Groq, Llama 3.3). | private |
 | Detsad Mobile | Flutter app for staff attendance with GPS geofencing and offline mode. | [code](https://github.com/Dammmup/detsad_m) |
 | Uyghur Learn | SaaS learning platform with courses, community, email verification and RBAC. | [demo](https://ur-front.vercel.app/) |
 | Garden Park Inn | Hospitality platform with menu translation into 9 languages and an admin dashboard. | [demo](https://gardenparkinn.vercel.app) |

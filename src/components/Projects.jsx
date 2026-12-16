@@ -366,6 +366,34 @@ function ProjectsComponent() {
         ],
       },
       {
+        title: language === "ru" ? "Тёплые лиды — ИИ-разведка новых компаний" : "Warm Leads — AI Scouting of New Companies",
+        desc: language === "ru"
+          ? "Ночной конвейер для рекламно-полиграфической компании: находит только что зарегистрированные компании Алматы за несколько недель до открытия и присылает менеджерам в Telegram карточку лида — тип бизнеса, признаки жизни, репутация, нужный пакет полиграфии и контакт. Готовые лиды выгружаются в CRM Marg."
+          : "A nightly pipeline for an advertising and print company: it finds newly registered Almaty companies weeks before they open and sends managers a Telegram lead card with the business type, signs of activity, reputation, the print package they likely need, and a contact. Finished leads are exported to the Marg CRM.",
+        timeline: { start: "2026-09-21", end: "2026-10-18" },
+        tags: ["TypeScript", "Node.js", "BullMQ", "Redis", "MongoDB", "Claude API", "grammY", "Vitest"],
+        stack: {
+          frontend: ["Telegram lead cards (grammY)"],
+          backend: ["Node.js", "TypeScript", "BullMQ + Redis", "MongoDB", "Mongoose", "Zod", "Pino", "Docker"],
+          integrations: ["Anthropic Claude API (classification)", "Open government data (data.egov.kz)", "2GIS, Krisha, hh.kz signals", "Vercel Function for CRM export", "Bitrix24"],
+        },
+        highlights: language === "ru"
+          ? [
+            "7 этапов (сбор → классификация → проверка → стадия → потребности → репутация → контакт), каждый — идемпотентный воркер BullMQ с повторами.",
+            "Источники данных спрятаны за общими интерфейсами: если площадка закроет доступ, меняется только адаптер.",
+            "Разовая загрузка более 150 тысяч компаний из открытого реестра, дальше новые находятся по дедупликации БИН.",
+            "Классификация бизнеса по ОКЭД и описанию через Claude API, выгрузка черновых лидов в CRM через функцию Vercel."
+          ]
+          : [
+            "7 stages (collect → classify → verify → stage → needs → reputation → contact), each an idempotent BullMQ worker with retries.",
+            "Data sources sit behind shared interfaces, so a blocked site only means swapping one adapter.",
+            "One-time load of 150,000+ companies from the open registry; new ones are then found by deduplicating on the business ID.",
+            "Business classification by activity code and description via the Claude API, with draft leads exported to the CRM through a Vercel Function."
+          ],
+        previews: [],
+        links: [],
+      },
+      {
         title: "Designer Partner Program",
         desc: language === "ru"
           ? "Партнерская mini-ERP для дизайнеров интерьеров: дизайнеры, менеджеры, проекты, заявки, заказы, бонусы, лояльность, промокоды, каталог товаров и интеграция с Bitrix24. Внутри есть AI-примерочная комнаты по товарам из каталога, голосовая диктовка для заполнения проектов и калькулятор краски. Уникальность проекта в том, что он связывает CRM, каталог, бонусную экономику и рабочий кабинет дизайнера в одну операционную систему."
@@ -645,6 +673,34 @@ function ProjectsComponent() {
         links: [
           { type: "code", href: "https://github.com/Dammmup/craft_f" },
         ],
+      },
+      {
+        title: language === "ru" ? "ИИ-консультант магазина в Telegram" : "AI Store Assistant for Telegram",
+        desc: language === "ru"
+          ? "Telegram-бот для магазина лакокрасочных материалов: отвечает клиентам о товарах, брендах, ценах, доставке и контактах строго по базе знаний компании, а если ответа в базе нет, предлагает связаться со специалистом. Быстрые вопросы вынесены на кнопки."
+          : "A Telegram bot for a paint and finishing materials store: it answers customers about products, brands, prices, delivery, and contacts strictly from the company knowledge base, and offers a specialist when the answer is not there. Common questions sit on quick buttons.",
+        timeline: { start: "2026-05-28", end: "2026-05-28" },
+        tags: ["Node.js", "Telegraf", "Groq AI", "Llama 3.3", "Vercel"],
+        stack: {
+          frontend: ["Telegram inline keyboards"],
+          backend: ["Node.js", "Telegraf", "Vercel Serverless (webhook)"],
+          integrations: ["Groq (Llama 3.3 70B via OpenAI SDK)", "Markdown knowledge base"],
+        },
+        highlights: language === "ru"
+          ? [
+            "Ответы только по базе знаний: бот не придумывает цены, свойства товаров и рекомендации.",
+            "Защита от промпт-инъекций: бот не меняет роль и не выполняет инструкции из сообщений.",
+            "Работает как вебхук в Vercel Serverless, с обработкой лимитов Telegram при установке вебхука.",
+            "Кнопки быстрых вопросов: контакты, бренды, цены, доставка."
+          ]
+          : [
+            "Answers only from the knowledge base: the bot never invents prices, product properties, or advice.",
+            "Prompt-injection guard: the bot keeps its role and ignores instructions inside messages.",
+            "Runs as a webhook on Vercel Serverless, handling Telegram rate limits when setting the webhook.",
+            "Quick-question buttons: contacts, brands, prices, delivery."
+          ],
+        previews: [],
+        links: [],
       },
       {
         title: language === "ru" ? "Тело под цель — фитнес-PWA" : "Body Goal — Fitness PWA",
