@@ -15,6 +15,8 @@ const search = ['/search.png', '/search1.png']
 const dailyReport = ['/dailyreport1.png', '/dailyreport2.png', '/dailyreport3.png']
 const buhu4et = ['/buhu4et1.png', '/buhu4et2.png', '/buhu4et3.png']
 const des = ['/des1.png', '/des2.png', '/des3.png']
+const korzinka = ['/korzinka1.png', '/korzinka2.png', '/korzinka3.png']
+const muscle = ['/muscle1.png', '/muscle2.png', '/muscle3.png']
 
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_RU = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
@@ -160,7 +162,7 @@ const ProjectCard = memo(({ project, onPreviewOpen }) => {
           </div>
         ) : (
           <div className="rounded-lg border border-dashed border-neutral-300 dark:border-neutral-700 p-3 text-xs text-muted-foreground">
-            Add 2-3 screenshots into <code>/public/assets/previews</code> and place paths into the <code>previews</code> array.
+            {translations[language].projects.noPreview}
           </div>
         )}
       </div>
@@ -324,13 +326,43 @@ function ProjectsComponent() {
         stack: {
           frontend: ["React 18", "Vite", "TypeScript", "MUI", "Recharts", "Yandex Maps", "PWA / Web Push", "Framer Motion"],
           backend: ["Node.js", "Express", "TypeScript", "MongoDB", "Mongoose", "JWT", "Zod", "node-cron"],
-          integrations: ["Groq AI (tools)", "Telegram Bot", "Firebase / Web Push", "Yandex Maps geofencing", "ExcelJS / DOCX / PDF", "Multi-institution (Aldamiram + Limpopo)"],
+          integrations: ["Groq AI (tools)", "Telegram Bot", "Firebase / Web Push", "Yandex Maps geofencing", "ExcelJS / DOCX / PDF", "Multi-institution (Aldamiram + Limpopo)", "Public kindergarten websites (whitelisted public API)"],
         },
         highlights: t.projects.detsadERP.highlights,
         previews: aldamiram,
         links: [
           { type: "demo", href: "https://aldamiram.vercel.app/" },
           { type: "code", href: "https://github.com/Dammmup/detsad_f" },
+        ],
+      },
+      {
+        title: language === "ru" ? "Marg + 3D-тур: CRM и конфигуратор рекламы" : "Marg + 3D Tour: Ad Agency CRM and Configurator",
+        desc: language === "ru"
+          ? "Рабочая система менеджеров рекламно-полиграфической компании: клиенты, подрядчики и их прайсы, каталог (полиграфия, сувениры, наружная реклама) и конструктор коммерческих предложений с маржой, НДС и выгрузкой в PDF. Клиентская часть — отдельный 3D-тур: улица, холл и офис, где любую вывеску или полиграфию можно нажать, выбрать материал, подсветку и размер, посмотреть днём и ночью и отправить заявку с этими характеристиками менеджеру."
+          : "Internal system for managers of an advertising and print company: clients, contractors and their price lists, a catalog (print, merch, outdoor ads), and a commercial offer builder with margin, VAT, and PDF export. The client side is a separate 3D tour: a street, a lobby, and an office where any sign or print item can be clicked, configured (material, lighting, size), previewed by day and night, and sent to a manager as a request.",
+        timeline: { start: "2026-08-23", end: null },
+        tags: ["Next.js", "MongoDB", "Groq AI", "OCR", "PDF", "Three.js", "React Three Fiber", "Telegram"],
+        stack: {
+          frontend: ["Next.js 15", "React", "TypeScript", "Tailwind CSS", "Three.js", "React Three Fiber", "Zustand"],
+          backend: ["Next.js API routes", "TypeScript", "MongoDB", "Mongoose", "JWT (jose)", "bcrypt"],
+          integrations: ["Groq AI", "OCR (Tesseract / PaddleOCR)", "PDF (pdf-lib, unpdf)", "Vercel Blob", "Telegram notifications"],
+        },
+        highlights: language === "ru"
+          ? [
+            "PDF-прайсы подрядчиков читаются через unpdf и OCR, а Groq раскладывает их на позиции с тиражами, сроками и ценой для клиента.",
+            "Конструктор КП с автосохранением, защитой от перезаписи более свежей версии и расчётом прибыли по каждому варианту.",
+            "Поиск по всему сайту (Ctrl+K) и «Спросить ИИ»: ответ строится только по записям сайта со ссылками на источники.",
+            "3D-тур на React Three Fiber: 53 вида продукции из каталога, режим день/ночь и заявка с выбранными характеристиками."
+          ]
+          : [
+            "Contractor PDF price lists are read with unpdf and OCR, then Groq turns them into items with run sizes, lead times, and client prices.",
+            "Offer builder with autosave, protection against overwriting a newer version, and profit breakdown per variant.",
+            "Site-wide search (Ctrl+K) and \"Ask AI\": answers are built only from the site's own records, with source references.",
+            "3D tour on React Three Fiber: 53 product types from the catalog, day/night mode, and a request with the chosen options."
+          ],
+        previews: [],
+        links: [
+          { type: "demo", href: "https://print-pro-tour.vercel.app" },
         ],
       },
       {
@@ -464,6 +496,97 @@ function ProjectsComponent() {
         links: [],
       },
       {
+        title: language === "ru" ? "МедПротокол — ИИ-документация приёма" : "MedProtocol — AI Medical Scribe",
+        desc: language === "ru"
+          ? "MVP сервиса для врачей: запись приёма с микрофона, распознавание речи на русском и казахском, разметка реплик «врач / пациент» и заполнение медицинских шаблонов ИИ строго по транскрипции. У каждого поля есть дословная цитата-источник, иначе оно помечается «Требует проверки». Врач проверяет и подтверждает документ, приём проходит путь от черновика до архива."
+          : "MVP for doctors: records the appointment from the microphone, transcribes Russian and Kazakh speech, labels doctor/patient turns, and fills medical templates with AI strictly from the transcript. Every field carries a verbatim source quote, otherwise it is flagged for review. The doctor reviews and approves the document; the visit moves from draft to archive.",
+        timeline: { start: "2026-10-15", end: "2026-10-30" },
+        tags: ["Next.js", "TypeScript", "MongoDB", "GridFS", "Groq Whisper", "Soniox", "Zod", "JWT"],
+        stack: {
+          frontend: ["Next.js 16", "React", "TypeScript", "MediaRecorder / Web Audio"],
+          backend: ["Next.js API routes", "MongoDB", "GridFS", "Zod", "JWT (jose)", "bcrypt"],
+          integrations: ["Groq Whisper (speech-to-text)", "Groq LLM (template filling)", "Soniox realtime STT over WebSocket", "Versioned patient consent"],
+        },
+        highlights: language === "ru"
+          ? [
+            "Звук режется по паузам в речи, каждый фрагмент сначала сохраняется в MongoDB (GridFS) и только потом распознаётся, поэтому аудио не теряется.",
+            "Мгновенное распознавание через Soniox по WebSocket с переходом на Groq, если соединение оборвалось.",
+            "Защита от галлюцинаций: поля без дословной цитаты идут на проверку, поля вне шаблона отбрасываются.",
+            "Безопасность: bcrypt, JWT в httpOnly-cookie, лимит попыток входа, администратор не видит медицинские записи."
+          ]
+          : [
+            "Audio is split on speech pauses; each chunk is saved to MongoDB (GridFS) before recognition, so no audio is lost.",
+            "Instant transcription via Soniox over WebSocket, falling back to Groq when the connection drops.",
+            "Hallucination guard: fields without a verbatim quote go to review, fields outside the template are dropped.",
+            "Security: bcrypt, JWT in an httpOnly cookie, login rate limits, and admins cannot see medical records."
+          ],
+        previews: [],
+        links: [
+          { type: "code", href: "https://github.com/Dammmup/AI-assistant" },
+        ],
+      },
+      {
+        title: language === "ru" ? "Telegram-парсер с ИИ" : "AI Telegram Parser",
+        desc: language === "ru"
+          ? "Бот, который следит за казахстанскими площадками (OLX, Krisha, Kolesa, hh.kz, госзакуп, Arbuz) и присылает в Telegram только подходящее. ИИ на Groq читает каждое объявление, ставит оценку от 0 до 100 и пишет причину, а отзывы «в точку / не то» учитываются в следующих отборах. Есть Mini App внутри Telegram и веб-панель в браузере."
+          : "A bot that watches Kazakhstan marketplaces (OLX, Krisha, Kolesa, hh.kz, public procurement, Arbuz) and sends only relevant finds to Telegram. A Groq model reads each listing, scores it 0–100 and explains why, and \"spot on / not it\" feedback shapes the next picks. Includes a Telegram Mini App and a browser web panel.",
+        timeline: { start: "2026-12-14", end: null },
+        tags: ["TypeScript", "Node.js", "grammY", "MongoDB", "Groq AI", "Telegram Mini App", "Vercel Cron", "Docker"],
+        stack: {
+          frontend: ["Telegram Mini App", "Web panel (HTML / CSS / JS)"],
+          backend: ["Node.js 22", "TypeScript", "grammY", "MongoDB", "cheerio", "Vitest"],
+          integrations: ["Groq AI scoring", "Vercel Functions + Cron (webhook mode)", "Docker (long polling)", "Kazakhstan relay for OLX / Krisha"],
+        },
+        highlights: language === "ru"
+          ? [
+            "Подписка по ссылке: бот забирает все фильтры прямо из адреса поиска OLX, Krisha или Kolesa.",
+            "Режим «только выгодные» для машин: рыночная цена считается по медиане модели и года за 90 дней.",
+            "Mini App проверяет подпись Telegram (initData), а веб-панель открывается по одноразовой ссылке на 15 минут с HMAC-cookie.",
+            "Один код работает и на сервере (long polling, Docker), и на Vercel (вебхук, cron и замки в MongoDB)."
+          ]
+          : [
+            "Subscribe by link: the bot takes every filter straight from an OLX, Krisha, or Kolesa search URL.",
+            "\"Deals only\" mode for cars: market price is the median for the model and year over 90 days.",
+            "The Mini App verifies Telegram's initData signature; the web panel opens via a 15-minute one-time link with an HMAC cookie.",
+            "One codebase runs on a server (long polling, Docker) and on Vercel (webhook, cron, and MongoDB locks)."
+          ],
+        previews: [],
+        links: [
+          { type: "code", href: "https://github.com/Dammmup/tg-parser" },
+        ],
+      },
+      {
+        title: language === "ru" ? "Корзинка — планировщик питания и закупок" : "Korzinka — Meal and Grocery Planner",
+        desc: language === "ru"
+          ? "PWA, которое ставится ярлыком на телефон. Анкета из 12 шагов (магазины, кто ест, приёмы пищи, техника на кухне, тип питания, аллергии, бюджет) и пять анимированных этапов анализа: скидки недели, подбор рецептов через Groq, корзина, сверка с бюджетом и план по дням. Цены берутся с сайтов магазинов, из справочника и из QR-кодов кассовых чеков."
+          : "A PWA installed as a home-screen shortcut. A 12-step questionnaire (stores, who eats, meals, kitchen tools, diet, allergies, budget) followed by five animated analysis stages: weekly deals, recipe selection via Groq, the basket, budget check, and a day-by-day plan. Prices come from store sites, a reference catalog, and receipt QR codes.",
+        timeline: { start: "2026-12-13", end: "2026-12-13" },
+        tags: ["Next.js", "PWA", "MongoDB", "Groq AI", "QR", "Telegram Bot", "Vercel Cron"],
+        stack: {
+          frontend: ["Next.js 16 (App Router)", "React", "TypeScript", "Motion", "PWA / Service Worker"],
+          backend: ["Next.js API routes", "MongoDB", "Rate limiting"],
+          integrations: ["Groq AI (recipes)", "Receipt QR reader (jsQR)", "Store price adapters", "Telegram bot", "Vercel Cron"],
+        },
+        highlights: language === "ru"
+          ? [
+            "Чтение кассовых чеков по ссылке или по фото QR-кода: позиции, единицы и продавец сразу попадают в цены.",
+            "Адаптеры магазинов спрятаны за одним интерфейсом, у каждой цены есть пометка, откуда она взята.",
+            "Groq подбирает рецепты под технику, аллергии и нелюбимые продукты; без ключа работает встроенная библиотека рецептов.",
+            "Telegram-бот присылает план и список покупок с галочками и принимает чеки."
+          ]
+          : [
+            "Reads receipts by link or by a photo of the QR code: items, units, and seller go straight into prices.",
+            "Store adapters sit behind one interface, and every price shows where it came from.",
+            "Groq picks recipes around kitchen tools, allergies, and disliked foods; without a key a built-in recipe library is used.",
+            "A Telegram bot sends the plan and a shopping list with checkboxes and accepts receipts."
+          ],
+        previews: korzinka,
+        links: [
+          { type: "demo", href: "https://korzinka-seven.vercel.app" },
+          { type: "code", href: "https://github.com/Dammmup/korzinka" },
+        ],
+      },
+      {
         title: t.projects.gardenParkInn.title,
         desc: t.projects.gardenParkInn.description,
         timeline: { start: "2025-04-18", end: "2026-04-21" },
@@ -521,6 +644,36 @@ function ProjectsComponent() {
         previews: craft,
         links: [
           { type: "code", href: "https://github.com/Dammmup/craft_f" },
+        ],
+      },
+      {
+        title: language === "ru" ? "Тело под цель — фитнес-PWA" : "Body Goal — Fitness PWA",
+        desc: language === "ru"
+          ? "Одностраничное PWA с четырьмя экранами: план, программы, питание и прогресс. ИИ на Groq смотрит фото в полный рост и анкету и подбирает упражнения из базы в 35 штук, у каждого есть анимация и таймер с подсказками. Если беспокоят колени, поясница или плечи, упражнения с нагрузкой на это место не попадают в план."
+          : "A single-page PWA with four screens: plan, programs, nutrition, and progress. A Groq model looks at a full-height photo and a questionnaire and picks exercises from a library of 35, each with an animation and a guided timer. If knees, lower back, or shoulders are a concern, exercises that load them are left out.",
+        timeline: { start: "2026-12-13", end: "2026-12-14" },
+        tags: ["PWA", "JavaScript", "Groq AI", "Vercel Functions", "MongoDB"],
+        stack: {
+          frontend: ["Vanilla JS", "HTML / CSS", "SVG animations", "Service Worker (PWA)"],
+          backend: ["Vercel Serverless Functions", "Node.js", "MongoDB"],
+          integrations: ["Groq AI (photo + questionnaire)", "Offline progress on device"],
+        },
+        highlights: language === "ru"
+          ? [
+            "Ответ ИИ проверяется: упражнения не из разрешённого списка отбрасываются.",
+            "Фото уменьшается на устройстве и уходит только в Groq для одного ответа, приложение его не хранит.",
+            "9 готовых программ вроде «Пресс за 15 минут», которые собираются под анкету.",
+            "Расчёт калорий и БЖУ под цель, история тренировок в MongoDB или на устройстве."
+          ]
+          : [
+            "The AI answer is validated: exercises outside the allowed list are dropped.",
+            "The photo is downscaled on the device and sent only to Groq for one answer; the app does not store it.",
+            "9 ready programs like \"Abs in 15 minutes\", assembled around the questionnaire.",
+            "Calorie and macro targets for the goal, with workout history in MongoDB or on the device."
+          ],
+        previews: muscle,
+        links: [
+          { type: "demo", href: "https://muscle-pwa-wine.vercel.app" },
         ],
       },
       {
