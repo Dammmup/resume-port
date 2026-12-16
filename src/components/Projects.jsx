@@ -17,6 +17,7 @@ const buhu4et = ['/buhu4et1.png', '/buhu4et2.png', '/buhu4et3.png']
 const des = ['/des1.png', '/des2.png', '/des3.png']
 const korzinka = ['/korzinka1.png', '/korzinka2.png', '/korzinka3.png']
 const muscle = ['/muscle1.png', '/muscle2.png', '/muscle3.png']
+const tour = ['/tour1.jpg', '/tour2.jpg', '/tour3.jpg']
 
 const MONTHS_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const MONTHS_RU = ["янв", "фев", "мар", "апр", "май", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
@@ -360,7 +361,7 @@ function ProjectsComponent() {
             "Site-wide search (Ctrl+K) and \"Ask AI\": answers are built only from the site's own records, with source references.",
             "3D tour on React Three Fiber: 53 product types from the catalog, day/night mode, and a request with the chosen options."
           ],
-        previews: [],
+        previews: tour,
         links: [
           { type: "demo", href: "https://print-pro-tour.vercel.app" },
         ],
